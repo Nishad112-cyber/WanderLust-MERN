@@ -1,40 +1,29 @@
-const express= require("express");
-const router= express.Router();
-const User= require("../models/user.js");
+
+const express = require("express");
+const router = express.Router();
+
+const User = require("../models/user.js");
 const wrapAsync = require("../utils/wrapAsync.js");
-const passport= require("passport");
-const {saveRedirectUrl}= require("../middleware.js");
-const {isLoggedin} = require("../middleware.js");
-const userController = require("../controllers/users.js")
+const passport = require("passport");
+
+const { saveRedirectUrl } = require("../middleware.js");
+const userController = require("../controllers/users.js");
 
 
+// SIGNUP
 router.route("/signup")
 .get(userController.renderSignupform)
 .post(
   wrapAsync(async (req, res, next) => {
     try {
-      let { username, email,  password } = req.body;
-
-      // ✅ only allowed admin credentials
-      const allowedUsername = "DileepNishadg";
-      const allowedEmail = "nishadguptad@gmail.com";
-        const allowedPassword = "Nishad!@56d";  
-
-
-      if (username !== allowedUsername ) {
-        req.flash("error", "Signup not allowed");
-        return res.redirect("/signup");
-      }
-       if (password !== allowedPassword) { 
-        req.flash("error", "Signup not allowed");
-        return res.redirect("/signup");
-      }
+      let { username, email, password } = req.body;
 
       const newUser = new User({ email, username });
       const registeredUser = await User.register(newUser, password);
 
       req.login(registeredUser, (err) => {
         if (err) return next(err);
+
         req.flash("success", "You are logged in now");
         res.redirect("/listings");
       });
@@ -46,21 +35,14 @@ router.route("/signup")
   })
 );
 
+
+// LOGIN
 router.route("/login")
 .get((req, res) => {
   res.render("users/login.ejs");
 })
 .post(
   saveRedirectUrl,
-
-  // ✅ allow only admin username
-  (req, res, next) => {
-    if (req.body.username !== "DileepNishadg") {
-      req.flash("error", "Invalid credentials");
-      return res.redirect("/login");
-    }
-    next();
-  },
 
   passport.authenticate("local", {
     failureRedirect: "/login",
@@ -70,6 +52,9 @@ router.route("/login")
   userController.afterlogin
 );
 
-router.get("/logout",(userController.logout) );
 
-module.exports= router;
+// LOGOUT
+router.get("/logout", userController.logout);
+
+
+module.exports = router;
