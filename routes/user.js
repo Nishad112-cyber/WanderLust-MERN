@@ -13,7 +13,7 @@ router.route("/signup")
 .post(
   wrapAsync(async (req, res, next) => {
     try {
-      let { username, email, password } = req.body;
+      let { username, email,  password } = req.body;
 
       // ✅ only allowed admin credentials
       const allowedUsername = "DileepNishadg";
@@ -21,7 +21,7 @@ router.route("/signup")
         const allowedPassword = "Nishad!@56d";  
 
 
-      if (username !== allowedUsername || email !== allowedEmail) {
+      if (username !== allowedUsername ) {
         req.flash("error", "Signup not allowed");
         return res.redirect("/signup");
       }
@@ -55,7 +55,7 @@ router.route("/login")
 
   // ✅ allow only admin username
   (req, res, next) => {
-    if (req.body.username !== "admin") {
+    if (req.body.username !== "DileepNishadg") {
       req.flash("error", "Invalid credentials");
       return res.redirect("/login");
     }
