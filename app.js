@@ -1,7 +1,8 @@
+require("dotenv").config();
 const express= require("express");
 const path = require("path");
 const app= express();
-require("dotenv").config();
+
 const methodOverride= require("method-override");
 const ejsMate = require("ejs-mate")
 const ExpressError= require("./utils/ExpressError/ExpressError.js");
@@ -29,9 +30,12 @@ app.use(express.static(path.join(__dirname ,"/public")));
 const mongoose = require("mongoose");
 
 const MONGO_URL = process.env.MONGO_URL;
+console.log("Mongo URL hostname:", new URL(MONGO_URL).hostname);
+console.log("Mongo URL protocol:", new URL(MONGO_URL).protocol);
 
 async function main() {
   await mongoose.connect(MONGO_URL);
+  console.log("MongoDB connected successfully");
 }
 
 main()
