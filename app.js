@@ -30,6 +30,9 @@ app.use(express.static(path.join(__dirname ,"/public")));
 const mongoose = require("mongoose");
 
 const MONGO_URL = process.env.MONGO_URL;
+if (!process.env.SECRET) {
+    throw new Error("SECRET environment variable is missing");
+}
 
 
 async function main() {
