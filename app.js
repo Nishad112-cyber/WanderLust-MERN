@@ -1,6 +1,7 @@
 const express= require("express");
 const path = require("path");
 const app= express();
+require("dotenv").config();
 const methodOverride= require("method-override");
 const ejsMate = require("ejs-mate")
 const ExpressError= require("./utils/ExpressError/ExpressError.js");
@@ -27,7 +28,7 @@ app.use(express.static(path.join(__dirname ,"/public")));
 
 const mongoose = require("mongoose");
 
-const MONGO_URL ="mongodb+srv://nishadguptad_db_user:dYQvyK8BNrnOrMac@wanderlust.ftkvfx6.mongodb.net/Wanderlust?retryWrites=true&w=majority"
+const MONGO_URL = process.env.MONGO_URL;
 
 async function main() {
   await mongoose.connect(MONGO_URL);
@@ -44,7 +45,7 @@ app.set("views", path.join(__dirname, "views"));
  
 
 const sessionOptions= {
-    secret:"mysupersecratecode",
+    secret: process.env.SECRET,
     resave:false,
     saveUninitialized :true,
     cookie: {

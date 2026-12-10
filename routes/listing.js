@@ -4,7 +4,7 @@ const wrapAsync= require("../utils/wrapAsync.js");
 const Listing = require("../models/listing.js");
 const {listingSchema, reviewSchema}= require("../schema.js");
 const ExpressError= require("../utils/ExpressError/ExpressError.js");
-const {isLoggedin} = require("../middleware.js");
+const {isLoggedin , isAdmin} = require("../middleware.js");
 const listingController= require("../controllers/listings.js")
 
 
@@ -21,7 +21,7 @@ const validateListing = (req, res, next) => {
 router
 .route("/")
 .get( wrapAsync(listingController.index))//index route
-.post(isLoggedin, validateListing, wrapAsync(listingController.creatListing));//create route
+.post(isLoggedin , isAdmin, validateListing, wrapAsync(listingController.creatListing));//create route
 
 
 // new rout 
@@ -32,9 +32,11 @@ router.route("/:id")
 .get(wrapAsync(listingController.showlisting))//show route
 .put( 
     isLoggedin,
+     isAdmin,
   wrapAsync(listingController.updatelisting))//update route
   .delete(
     isLoggedin,
+     isAdmin,
     wrapAsync( listingController.deletelisting));//delete route
 
 

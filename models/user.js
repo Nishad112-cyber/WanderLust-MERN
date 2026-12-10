@@ -6,7 +6,11 @@ const userSchema = new mongoose.Schema({
     type: String,
     required: true,
   },
-  password :String,
+  role: {
+    type: String,
+    enum: ["user", "admin"],
+    default: "user",
+  },
 });
 
 userSchema.plugin(passportLocalMongoose);

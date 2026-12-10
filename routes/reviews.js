@@ -6,8 +6,8 @@ const ExpressError= require("../utils/ExpressError/ExpressError.js");
 const Listing = require("../models/listing.js");
 const { reviewSchema}= require("../schema.js")
 const Review = require("../models/review.js");
-const {isLoggedin} = require("../middleware.js");
-const {isReviewAuthor} = require("../middleware.js");
+const {isLoggedin , isReviewAuthor} = require("../middleware.js");
+
 const reviewsController= require("../controllers/reviews.js")
 
 
