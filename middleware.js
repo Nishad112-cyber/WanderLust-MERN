@@ -11,10 +11,7 @@ module.exports.isLoggedin =(req,res,next) =>{
 
 module.exports.isAdmin = (req, res, next) => {
 
-    console.log("Admin check:", {
-        username: req.user?.username,
-        role: req.user?.role
-    });
+    
     
     if (!req.isAuthenticated() || req.user.role !== "admin") {
         req.flash("error", "You don't have permission");

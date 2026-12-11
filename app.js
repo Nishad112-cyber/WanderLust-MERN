@@ -22,6 +22,8 @@ const User= require("./models/user.js");
 
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
+
+
 app.use(methodOverride("_method"));
 app.engine('ejs', ejsMate);
 app.use(express.static(path.join(__dirname ,"/public")));
@@ -40,9 +42,7 @@ async function main() {
  
 }
 
-main()
-  .then(() => console.log("mongoose connect to db"))
-  .catch(err => console.log(err));
+
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
@@ -77,9 +77,13 @@ passport.deserializeUser(User.deserializeUser());
 app.use(flash());
 
 app.use((req,res,next) =>{
+
+ 
+
     res.locals.success = req.flash("success");
     res.locals.error = req.flash("error");
     res.locals.currUser= req.user;
+    
     next();
 });
 
@@ -99,6 +103,22 @@ app.use((err, req,res,next) =>{
 
 const PORT = process.env.PORT || 9000;
 
-app.listen(PORT, ()=>{
-    console.log("server start now");
-});
+
+
+
+async function startServer() {
+  try {
+    await main();
+
+    console.log("mongoose connect to db");
+
+    app.listen(PORT, () => {
+      console.log("server start now");
+    });
+
+  } catch (err) {
+    console.error("MongoDB connection failed:", err);
+  }
+}
+
+startServer();

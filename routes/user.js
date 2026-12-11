@@ -1,6 +1,8 @@
 
 const express = require("express");
+
 const router = express.Router();
+
 
 const User = require("../models/user.js");
 const wrapAsync = require("../utils/wrapAsync.js");
@@ -15,6 +17,7 @@ router.route("/signup")
 .get(userController.renderSignupform)
 .post(
   wrapAsync(async (req, res, next) => {
+    
     try {
       let { username, email, password } = req.body;
 
@@ -29,9 +32,16 @@ router.route("/signup")
       });
 
     } catch (e) {
-      req.flash("error", e.message);
-      res.redirect("/signup");
+    console.log("SIGNUP ERROR:", e);
+
+    if (e.name === "UserExistsError") {
+        req.flash("error", "Username already registered. Please login.");
+    } else {
+        req.flash("error", e.message);
     }
+
+    return res.redirect("/signup");
+}
   })
 );
 
@@ -43,15 +53,14 @@ router.route("/login")
 })
 .post(
   saveRedirectUrl,
-
+  
   passport.authenticate("local", {
     failureRedirect: "/login",
     failureFlash: true,
   }),
-
+  
   userController.afterlogin
 );
-
 
 // LOGOUT
 router.get("/logout", userController.logout);
